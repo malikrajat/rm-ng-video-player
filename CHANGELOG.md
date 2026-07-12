@@ -1,3 +1,45 @@
+## [2.0.0] - 2026-06-21
+
+### Angular 22 Upgrade - Major Release
+
+### Added
+
+- Full Angular 22 support with latest framework features and APIs
+- Zoneless change detection compatibility for improved performance
+- Signal-based reactivity enhancements leveraging Angular 22 improvements
+- TypeScript 6.0 support with stricter type checking
+- Updated build tooling to Angular CLI 22 and `@angular/build` 22
+- Modernized ES2022 bundle generation aligned with Angular 22 standards
+- Enhanced Ivy compiler optimizations for smaller bundle sizes
+
+### Changed
+
+- Upgraded Angular dependencies from `^21.0.0` to `^22.0.2`
+- Updated `@angular/build` and `@angular/cli` to `^22.0.3`
+- Upgraded `ng-packagr` to `^22.0.0` for Angular 22 compatible library builds
+- Updated TypeScript to `~6.0.3` for latest language features and compatibility
+- Migrated to Angular 22's refined signal APIs and reactive patterns
+- Updated peer dependencies to require Angular `>=22.0.0`
+- Modernized build pipeline to leverage Angular 22's improved bundling
+- Enhanced package exports for better compatibility with Angular 22 module resolution
+
+### Fixed
+
+- Resolved Angular 21 to 22 migration TypeScript compilation issues
+- Fixed potential zone.js integration issues with Angular 22's zoneless defaults
+- Updated internal APIs to align with Angular 22 breaking changes
+- Corrected signal-based state management for Angular 22 signal stability improvements
+
+### Technical
+
+- Angular CLI 22 with modernized build pipeline
+- TypeScript 6.0 with improved type inference and performance
+- Zoneless-ready architecture for future-proofing
+- Updated ESLint and tooling ecosystem to Angular 22 compatible versions
+- Enhanced library distribution with Angular Package Format (APF) v22
+
+---
+
 ## [1.0.2] - 2025-10-03
 
 ### Major Release - Production Ready
