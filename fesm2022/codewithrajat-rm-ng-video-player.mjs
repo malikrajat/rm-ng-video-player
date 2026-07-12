@@ -13,25 +13,31 @@ class VideoProgressComponent {
     buffered = null;
     seek = new EventEmitter();
     // Signals
-    isDragging = signal(false, ...(ngDevMode ? [{ debugName: "isDragging" }] : []));
-    isHovering = signal(false, ...(ngDevMode ? [{ debugName: "isHovering" }] : []));
-    hoverX = signal(0, ...(ngDevMode ? [{ debugName: "hoverX" }] : []));
+    isDragging = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isDragging" }] : /* istanbul ignore next */ []));
+    isHovering = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isHovering" }] : /* istanbul ignore next */ []));
+    hoverX = signal(0, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "hoverX" }] : /* istanbul ignore next */ []));
     // Computed signals
     progressPercentage = computed(() => {
         if (this.duration <= 0)
             return 0;
         return (this.currentTime / this.duration) * 100;
-    }, ...(ngDevMode ? [{ debugName: "progressPercentage" }] : []));
+    }, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "progressPercentage" }] : /* istanbul ignore next */ []));
     hoverPercentage = computed(() => {
         if (!this.progressBar)
             return 0;
         const rect = this.progressBar.nativeElement.getBoundingClientRect();
         return (this.hoverX() / rect.width) * 100;
-    }, ...(ngDevMode ? [{ debugName: "hoverPercentage" }] : []));
+    }, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "hoverPercentage" }] : /* istanbul ignore next */ []));
     hoverTime = computed(() => {
         const percentage = this.hoverPercentage();
         return (percentage / 100) * this.duration;
-    }, ...(ngDevMode ? [{ debugName: "hoverTime" }] : []));
+    }, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "hoverTime" }] : /* istanbul ignore next */ []));
     bufferedRanges = computed(() => {
         if (!this.buffered || this.duration <= 0)
             return [];
@@ -43,7 +49,8 @@ class VideoProgressComponent {
             });
         }
         return ranges;
-    }, ...(ngDevMode ? [{ debugName: "bufferedRanges" }] : []));
+    }, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "bufferedRanges" }] : /* istanbul ignore next */ []));
     onProgressClick(event) {
         if (this.isDragging())
             return;
@@ -94,8 +101,8 @@ class VideoProgressComponent {
         }
         return `${minutes}:${secs.toString().padStart(2, '0')}`;
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: VideoProgressComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.0.6", type: VideoProgressComponent, isStandalone: true, selector: "rm-video-progress", inputs: { currentTime: "currentTime", duration: "duration", buffered: "buffered" }, outputs: { seek: "seek" }, viewQueries: [{ propertyName: "progressBar", first: true, predicate: ["progressBar"], descendants: true, static: true }], ngImport: i0, template: `
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: VideoProgressComponent, deps: [], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "22.0.2", type: VideoProgressComponent, isStandalone: true, selector: "rm-video-progress", inputs: { currentTime: "currentTime", duration: "duration", buffered: "buffered" }, outputs: { seek: "seek" }, viewQueries: [{ propertyName: "progressBar", first: true, predicate: ["progressBar"], descendants: true, static: true }], ngImport: i0, template: `
     <div class="rm-video-progress">
       <div
         #progressBar
@@ -139,7 +146,7 @@ class VideoProgressComponent {
     </div>
   `, isInline: true, styles: [".rm-video-progress{position:relative;width:100%;height:24px;display:flex;align-items:center;cursor:pointer;padding:10px 0}.rm-video-progress__bar{position:relative;width:100%;height:3px;background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:2px;overflow:hidden;transition:all .3s cubic-bezier(.25,.46,.45,.94)}.rm-video-progress:hover .rm-video-progress__bar{height:5px;background:#ffffff40}.rm-video-progress__buffered{position:absolute;top:0;height:100%;background:#ffffff4d;border-radius:2px;transition:background .3s ease}.rm-video-progress__played{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,#fff,#fffc);border-radius:2px;transition:width .1s ease;box-shadow:0 0 8px #ffffff4d}.rm-video-progress__scrubber{position:absolute;top:50%;width:14px;height:14px;background:#fff;backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);border:2px solid rgba(255,255,255,.8);border-radius:50%;transform:translate(-50%) translateY(-50%);opacity:0;transition:all .3s cubic-bezier(.25,.46,.45,.94);box-shadow:0 4px 12px #0000004d,inset 0 1px #ffffff80;cursor:grab}.rm-video-progress:hover .rm-video-progress__scrubber,.rm-video-progress__scrubber--dragging{opacity:1}.rm-video-progress__scrubber--dragging{transform:translate(-50%) translateY(-50%) scale(1.2);cursor:grabbing;box-shadow:0 6px 20px #0006,inset 0 1px #fff9}.rm-video-progress__hover-preview{position:absolute;bottom:100%;transform:translate(-50%);margin-bottom:8px;pointer-events:none}.rm-video-progress__hover-time{background:#000c;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap}.rm-video-progress__hover-time:after{content:\"\";position:absolute;top:100%;left:50%;transform:translate(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid rgba(0,0,0,.8)}@media(max-width:480px){.rm-video-progress{height:24px}.rm-video-progress__bar{height:6px}.rm-video-progress:hover .rm-video-progress__bar{height:8px}.rm-video-progress__scrubber{width:16px;height:16px}}@media(pointer:coarse){.rm-video-progress{height:28px}.rm-video-progress__bar{height:8px}.rm-video-progress__scrubber{width:18px;height:18px;opacity:1}}\n"], dependencies: [{ kind: "ngmodule", type: CommonModule }], changeDetection: i0.ChangeDetectionStrategy.OnPush });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: VideoProgressComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: VideoProgressComponent, decorators: [{
             type: Component,
             args: [{ selector: 'rm-video-progress', standalone: true, imports: [CommonModule], template: `
     <div class="rm-video-progress">
@@ -215,31 +222,54 @@ class RmNgVideoPlayerComponent {
     playerEvent = new EventEmitter();
     stateChange = new EventEmitter();
     // Signals
-    config = signal(this.defaultConfig, ...(ngDevMode ? [{ debugName: "config" }] : []));
-    sources = signal([], ...(ngDevMode ? [{ debugName: "sources" }] : []));
-    currentSource = signal(null, ...(ngDevMode ? [{ debugName: "currentSource" }] : []));
+    config = signal(this.defaultConfig, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "config" }] : /* istanbul ignore next */ []));
+    sources = signal([], /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "sources" }] : /* istanbul ignore next */ []));
+    currentSource = signal(null, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "currentSource" }] : /* istanbul ignore next */ []));
     // Player state signals
-    isPlaying = signal(false, ...(ngDevMode ? [{ debugName: "isPlaying" }] : []));
-    isLoading = signal(false, ...(ngDevMode ? [{ debugName: "isLoading" }] : []));
-    hasError = signal(false, ...(ngDevMode ? [{ debugName: "hasError" }] : []));
-    errorMessage = signal('', ...(ngDevMode ? [{ debugName: "errorMessage" }] : []));
-    currentTime = signal(0, ...(ngDevMode ? [{ debugName: "currentTime" }] : []));
-    duration = signal(0, ...(ngDevMode ? [{ debugName: "duration" }] : []));
-    volume = signal(1, ...(ngDevMode ? [{ debugName: "volume" }] : []));
-    isMuted = signal(false, ...(ngDevMode ? [{ debugName: "isMuted" }] : []));
-    isFullscreen = signal(false, ...(ngDevMode ? [{ debugName: "isFullscreen" }] : []));
-    bufferedRanges = signal(null, ...(ngDevMode ? [{ debugName: "bufferedRanges" }] : []));
-    playbackSpeed = signal(1, ...(ngDevMode ? [{ debugName: "playbackSpeed" }] : []));
+    isPlaying = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isPlaying" }] : /* istanbul ignore next */ []));
+    isLoading = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isLoading" }] : /* istanbul ignore next */ []));
+    hasError = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "hasError" }] : /* istanbul ignore next */ []));
+    errorMessage = signal('', /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "errorMessage" }] : /* istanbul ignore next */ []));
+    currentTime = signal(0, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "currentTime" }] : /* istanbul ignore next */ []));
+    duration = signal(0, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "duration" }] : /* istanbul ignore next */ []));
+    volume = signal(1, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "volume" }] : /* istanbul ignore next */ []));
+    isMuted = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isMuted" }] : /* istanbul ignore next */ []));
+    isFullscreen = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "isFullscreen" }] : /* istanbul ignore next */ []));
+    bufferedRanges = signal(null, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "bufferedRanges" }] : /* istanbul ignore next */ []));
+    playbackSpeed = signal(1, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "playbackSpeed" }] : /* istanbul ignore next */ []));
     // UI state signals
-    showControls = signal(true, ...(ngDevMode ? [{ debugName: "showControls" }] : []));
-    showVolumeSlider = signal(false, ...(ngDevMode ? [{ debugName: "showVolumeSlider" }] : []));
-    showCaptions = signal(false, ...(ngDevMode ? [{ debugName: "showCaptions" }] : []));
-    showSettingsMenu = signal(false, ...(ngDevMode ? [{ debugName: "showSettingsMenu" }] : []));
-    currentSettingsPanel = signal(null, ...(ngDevMode ? [{ debugName: "currentSettingsPanel" }] : []));
-    currentQuality = signal('auto', ...(ngDevMode ? [{ debugName: "currentQuality" }] : []));
-    sleepTimer = signal(null, ...(ngDevMode ? [{ debugName: "sleepTimer" }] : []));
-    sleepTimerActive = signal(false, ...(ngDevMode ? [{ debugName: "sleepTimerActive" }] : []));
-    loopEnabled = signal(false, ...(ngDevMode ? [{ debugName: "loopEnabled" }] : []));
+    showControls = signal(true, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "showControls" }] : /* istanbul ignore next */ []));
+    showVolumeSlider = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "showVolumeSlider" }] : /* istanbul ignore next */ []));
+    showCaptions = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "showCaptions" }] : /* istanbul ignore next */ []));
+    showSettingsMenu = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "showSettingsMenu" }] : /* istanbul ignore next */ []));
+    currentSettingsPanel = signal(null, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "currentSettingsPanel" }] : /* istanbul ignore next */ []));
+    currentQuality = signal('auto', /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "currentQuality" }] : /* istanbul ignore next */ []));
+    sleepTimer = signal(null, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "sleepTimer" }] : /* istanbul ignore next */ []));
+    sleepTimerActive = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "sleepTimerActive" }] : /* istanbul ignore next */ []));
+    loopEnabled = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "loopEnabled" }] : /* istanbul ignore next */ []));
     controlsTimer = null;
     sleepTimerInstance = null;
     // Computed signals
@@ -253,7 +283,8 @@ class RmNgVideoPlayerComponent {
         isMuted: this.isMuted(),
         isFullscreen: this.isFullscreen(),
         bufferedRanges: this.bufferedRanges(),
-    }), ...(ngDevMode ? [{ debugName: "state" }] : []));
+    }), /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "state" }] : /* istanbul ignore next */ []));
     get defaultConfig() {
         return {
             autoplay: false,
@@ -778,8 +809,8 @@ class RmNgVideoPlayerComponent {
     emitEvent(type, data) {
         this.playerEvent.emit({ type, data, timestamp: Date.now() });
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: RmNgVideoPlayerComponent, deps: [{ token: i0.ElementRef }], target: i0.ɵɵFactoryTarget.Component });
-    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "21.0.6", type: RmNgVideoPlayerComponent, isStandalone: true, selector: "rm-ng-video-player", inputs: { videoConfig: "videoConfig", videoSources: "videoSources" }, outputs: { playerEvent: "playerEvent", stateChange: "stateChange" }, host: { listeners: { "document:click": "onDocumentClick($event)" } }, viewQueries: [{ propertyName: "videoElement", first: true, predicate: ["videoElement"], descendants: true, static: true }], ngImport: i0, template: `
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: RmNgVideoPlayerComponent, deps: [{ token: i0.ElementRef }], target: i0.ɵɵFactoryTarget.Component });
+    static ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "17.0.0", version: "22.0.2", type: RmNgVideoPlayerComponent, isStandalone: true, selector: "rm-ng-video-player", inputs: { videoConfig: "videoConfig", videoSources: "videoSources" }, outputs: { playerEvent: "playerEvent", stateChange: "stateChange" }, host: { listeners: { "document:click": "onDocumentClick($event)" } }, viewQueries: [{ propertyName: "videoElement", first: true, predicate: ["videoElement"], descendants: true, static: true }], ngImport: i0, template: `
     <div
       class="rm-video-player"
       [class.rm-video-player--fullscreen]="isFullscreen()"
@@ -802,7 +833,7 @@ class RmNgVideoPlayerComponent {
       <video
         #videoElement
         class="rm-video-player__video"
-        [src]="currentSource()?.url"
+        [src]="$safeNavigationMigration(currentSource()?.url)"
         [poster]="config().poster"
         [muted]="isMuted()"
         [loop]="loopEnabled()"
@@ -1320,7 +1351,7 @@ class RmNgVideoPlayerComponent {
     </div>
   `, isInline: true, styles: [".rm-video-player{position:relative;display:inline-block;width:100%;max-width:100%;background:linear-gradient(135deg,#000000f2,#141414fa);backdrop-filter:blur(60px) saturate(180%);-webkit-backdrop-filter:blur(60px) saturate(180%);font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,Helvetica Neue,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden;border-radius:20px;border:.5px solid rgba(255,255,255,.08);box-shadow:0 32px 64px #0009,0 0 0 .5px #ffffff0d,inset 0 1px 1px #ffffff1a,inset 0 0 60px #ffffff05;transition:all .4s cubic-bezier(.23,1,.32,1);cursor:pointer}.rm-video-player:before{content:\"\";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.03) 0%,transparent 70%),radial-gradient(circle at 70% 70%,rgba(120,119,198,.02) 0%,transparent 70%);border-radius:20px;pointer-events:none}.rm-video-player:hover{border-color:#ffffff1f}.rm-video-player__video{width:100%;height:auto;display:block;outline:none;border-radius:20px;transition:filter .3s cubic-bezier(.23,1,.32,1)}.rm-video-player--loading .rm-video-player__video{filter:brightness(.8) blur(.5px)}.rm-video-player__center-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;background:radial-gradient(circle,#000000d9,#000000bf);backdrop-filter:blur(40px) saturate(200%);-webkit-backdrop-filter:blur(40px) saturate(200%);border:.5px solid rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1);z-index:5;box-shadow:0 20px 40px #0006,inset 0 1px 1px #fff3,inset 0 0 20px #ffffff0d}.rm-video-player:not(.rm-video-player--playing):hover .rm-video-player__center-play{opacity:1}.rm-video-player__center-play svg{width:28px;height:28px;fill:#fffffff2;margin-left:4px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));transition:all .3s cubic-bezier(.23,1,.32,1)}.rm-video-player__center-play:hover{transform:translate(-50%,-50%) scale(1.08);background:radial-gradient(circle,#000000f2,#000000d9);box-shadow:0 30px 60px #0009,inset 0 1px 2px #ffffff4d,inset 0 0 30px #ffffff14}.rm-video-player__center-play:active{transform:translate(-50%,-50%) scale(1.02);transition:all .15s ease}.rm-video-player--fullscreen{position:fixed!important;top:0;left:0;width:100vw!important;height:100vh!important;z-index:9999;border-radius:0;box-shadow:none;transform:none}.rm-video-player--fullscreen .rm-video-player__video{width:100%;height:100%;object-fit:contain;border-radius:0}.rm-video-player__loading,.rm-video-player__error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:24px;color:#fffffff2;z-index:10;text-align:center;background:linear-gradient(145deg,#000000bf,#000000a6);backdrop-filter:blur(60px) saturate(200%);-webkit-backdrop-filter:blur(60px) saturate(200%);border:.5px solid rgba(255,255,255,.15);border-radius:24px;padding:32px 40px;box-shadow:0 20px 40px #00000080,inset 0 1px 1px #fff3;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif}.rm-video-player__spinner{width:52px;height:52px;border:2.5px solid rgba(255,255,255,.12);border-top:2.5px solid rgba(255,255,255,.85);border-radius:50%;animation:spin 1.4s cubic-bezier(.23,1,.32,1) infinite;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.rm-video-player__error-icon{font-size:56px;background:linear-gradient(145deg,#ff6b6b,#ff8e8e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 16px rgba(255,107,107,.4));text-shadow:0 2px 8px rgba(255,107,107,.3)}.rm-video-player__error-message{font-size:17px;font-weight:500;text-align:center;max-width:280px;line-height:1.45;color:#ffffffeb;letter-spacing:-.01em}.rm-video-player__loading span{font-size:17px;font-weight:500;letter-spacing:-.01em;color:#ffffffeb}.rm-video-player__retry-button{padding:14px 28px;background:linear-gradient(145deg,#ffffff1a,#ffffff0f);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:.5px solid rgba(255,255,255,.18);color:#fffffff2;border-radius:16px;cursor:pointer;font-weight:600;font-size:16px;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;letter-spacing:-.01em;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;box-shadow:0 8px 20px #0000004d,inset 0 1px 1px #fff3;text-shadow:0 1px 2px rgba(0,0,0,.3)}.rm-video-player__retry-button:hover{background:linear-gradient(145deg,#ffffff26,#ffffff14);border-color:#ffffff40;transform:translateY(-3px);box-shadow:0 16px 40px #0006,inset 0 1px 2px #ffffff4d}.rm-video-player__retry-button:active{transform:translateY(-1px);transition:all .15s ease}.rm-video-player__controls{position:absolute;bottom:0;left:0;right:0;background:transparent;padding:0 8px 2px;opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1);pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;line-height:1}.rm-video-player--controls-visible .rm-video-player__controls{opacity:1;pointer-events:all}.rm-video-player__controls-bottom{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:0;margin-bottom:0;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;line-height:1}.rm-video-player__controls-left,.rm-video-player__controls-right{display:flex;align-items:center;gap:12px;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.rm-control-btn{position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:transparent!important;border:none!important;border-radius:0;color:#ffffffeb;cursor:pointer;transition:transform .2s cubic-bezier(.23,1,.32,1);overflow:visible;font-size:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;margin:0;padding:0;line-height:1}.rm-control-btn:before{content:\"\";position:absolute;inset:0;background:#ffffff1a;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s cubic-bezier(.23,1,.32,1)}.rm-control-btn:hover{background:transparent;transform:scale(1.02)}.rm-control-btn:hover:before{opacity:1}.rm-control-btn:active{transform:scale(.98);transition:all .15s ease}.rm-control-btn svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));transition:all .3s cubic-bezier(.23,1,.32,1)}.rm-control-btn--play-pause{width:32px;height:32px;background:transparent;margin:0;padding:0;line-height:1}.rm-control-btn--play-pause:hover{background:transparent;transform:scale(1.05)}.rm-control-btn--skip{position:relative;width:30px;height:30px;background:transparent;margin:0;padding:0;line-height:1}.rm-control-btn--skip:hover{background:transparent;transform:scale(1.03)}.rm-control-btn--skip svg{margin-top:-2px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}.rm-control-btn--skip-back:hover,.rm-control-btn--skip-forward:hover{background:transparent}.rm-volume-container{position:relative;display:flex;align-items:center;gap:2px;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible}.rm-volume-slider-container{position:absolute;left:50%;bottom:52px;transform:translate(-50%) rotate(-90deg);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.23,1,.32,1);background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:100}.rm-volume-slider-container--visible{opacity:1;pointer-events:all}.rm-volume-slider{width:60px;height:4px;-webkit-appearance:none;background:#000c;border-radius:3px;outline:none;cursor:pointer;border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 8px #0009}.rm-volume-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:#fffffff2;border-radius:50%;cursor:pointer;border:2px solid rgba(0,0,0,.3);box-shadow:0 2px 6px #0006;transition:all .2s cubic-bezier(.23,1,.32,1)}.rm-volume-slider::-webkit-slider-thumb:hover{transform:scale(1.05);background:#fff}.rm-time-display{display:flex;align-items:center;gap:2px;margin-left:4px;color:#ffffffeb;font-size:14px;font-weight:500;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;letter-spacing:.2px;text-shadow:0 1px 3px rgba(0,0,0,.5)}.rm-time-separator{opacity:.6;margin:0 2px}.rm-control-btn--captions,.rm-control-btn--settings{opacity:.8}.rm-control-btn--captions:hover,.rm-control-btn--settings:hover{opacity:1}.rm-control-btn--fullscreen,.rm-control-btn--fullscreen:hover{background:transparent}.rm-settings-container{position:relative}@media(max-width:320px){.rm-settings-menu{right:-20px;width:180px}}@media(max-width:280px){.rm-settings-menu{right:-10px;width:160px}}.rm-control-btn--active{background:#007aff33!important;color:#fffffffa!important}.rm-control-btn[data-tooltip]:hover:after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%);background:#000000f2;color:#fffffffa;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:500;white-space:nowrap;z-index:10000;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;letter-spacing:-.01em;border:.5px solid rgba(255,255,255,.15);box-shadow:0 8px 32px #0009,0 2px 8px #0006,inset 0 1px 1px #ffffff26;animation:tooltipFadeIn .2s cubic-bezier(.23,1,.32,1);max-width:200px;text-align:center}.rm-control-btn[data-tooltip]{position:relative}.rm-video-player__controls-left .rm-control-btn[data-tooltip]:hover:after{margin-left:15px}.rm-video-player__controls-right .rm-control-btn[data-tooltip]:hover:after{margin-right:15px}.rm-control-btn[data-tooltip]:hover:before{content:\"\";position:absolute;bottom:calc(100% + 2px);left:50%;transform:translate(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid rgba(0,0,0,.95);z-index:10001;pointer-events:none}@keyframes tooltipFadeIn{0%{opacity:0;transform:translate(-50%) translateY(-4px)}to{opacity:1;transform:translate(-50%) translateY(0)}}.rm-settings-menu{position:absolute;bottom:40px;right:-10px;width:200px;max-width:calc(100vw - 20px);max-height:280px;background:#000000e6;border-radius:8px;box-shadow:0 4px 20px #000c;overflow:hidden;z-index:1000;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;font-size:14px;color:#fff}@keyframes settingsSlideIn{0%{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}.rm-settings-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.1);transition:background-color .2s}.rm-settings-item:hover{background-color:#ffffff1a}.rm-settings-item:last-child{border-bottom:none}.rm-settings-value{font-size:13px;color:#ffffffb3;margin-right:8px}.rm-settings-arrow{width:16px;height:16px;opacity:.7}.rm-settings-header{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:500}.rm-settings-back{background:none;border:none;color:#fff;cursor:pointer;margin-right:12px;padding:4px;border-radius:4px;transition:background-color .2s}.rm-settings-back:hover{background-color:#ffffff1a}.rm-settings-back svg{width:16px;height:16px}.rm-settings-option{display:flex;align-items:center;padding:10px 16px;cursor:pointer;transition:background-color .2s;position:relative}.rm-settings-option:hover{background-color:#ffffff1a}.rm-settings-option--active{background-color:#fff3}.rm-settings-option--active:after{content:\"\\2713\";position:absolute;right:16px;font-size:14px;color:#fff}.rm-video-player--fullscreen .rm-video-player__controls{padding:0 16px 3px;border-radius:0}video::cue{background-color:#000c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,system-ui,sans-serif;font-size:16px;font-weight:500;line-height:1.4;padding:4px 8px;border-radius:4px;text-shadow:1px 1px 2px rgba(0,0,0,.8)}.rm-video-player--fullscreen video::cue{font-size:20px;padding:6px 12px}\n"], dependencies: [{ kind: "ngmodule", type: CommonModule }, { kind: "directive", type: i1.NgIf, selector: "[ngIf]", inputs: ["ngIf", "ngIfThen", "ngIfElse"] }, { kind: "component", type: VideoProgressComponent, selector: "rm-video-progress", inputs: ["currentTime", "duration", "buffered"], outputs: ["seek"] }], changeDetection: i0.ChangeDetectionStrategy.OnPush });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: RmNgVideoPlayerComponent, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: RmNgVideoPlayerComponent, decorators: [{
             type: Component,
             args: [{ selector: 'rm-ng-video-player', standalone: true, imports: [CommonModule, VideoProgressComponent], template: `
     <div
@@ -1345,7 +1376,7 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.0.6", ngImpor
       <video
         #videoElement
         class="rm-video-player__video"
-        [src]="currentSource()?.url"
+        [src]="$safeNavigationMigration(currentSource()?.url)"
         [poster]="config().poster"
         [muted]="isMuted()"
         [loop]="loopEnabled()"
@@ -1890,16 +1921,22 @@ class VideoPlayerService {
         errorEvents: 0,
         seekEvents: 0,
         qualityChanges: 0,
-    }, ...(ngDevMode ? [{ debugName: "analytics" }] : []));
+    }, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "analytics" }] : /* istanbul ignore next */ []));
     // Global player instances tracking
     playerInstances = new Map();
-    activePlayer = signal(null, ...(ngDevMode ? [{ debugName: "activePlayer" }] : []));
+    activePlayer = signal(null, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "activePlayer" }] : /* istanbul ignore next */ []));
     // Network and performance monitoring
-    networkStatus = signal('online', ...(ngDevMode ? [{ debugName: "networkStatus" }] : []));
-    connectionSpeed = signal('unknown', ...(ngDevMode ? [{ debugName: "connectionSpeed" }] : []));
+    networkStatus = signal('online', /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "networkStatus" }] : /* istanbul ignore next */ []));
+    connectionSpeed = signal('unknown', /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "connectionSpeed" }] : /* istanbul ignore next */ []));
     // Picture-in-Picture support
-    pipSupported = signal(false, ...(ngDevMode ? [{ debugName: "pipSupported" }] : []));
-    pipActive = signal(false, ...(ngDevMode ? [{ debugName: "pipActive" }] : []));
+    pipSupported = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "pipSupported" }] : /* istanbul ignore next */ []));
+    pipActive = signal(false, /* @ts-ignore */
+    ...(ngDevMode ? [{ debugName: "pipActive" }] : /* istanbul ignore next */ []));
     constructor() {
         this.initializeNetworkMonitoring();
         this.initializePictureInPictureSupport();
@@ -2147,10 +2184,10 @@ class VideoPlayerService {
                 .subscribe(() => this.pipActive.set(false));
         }
     }
-    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: VideoPlayerService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
-    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: VideoPlayerService, providedIn: 'root' });
+    static ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: VideoPlayerService, deps: [], target: i0.ɵɵFactoryTarget.Injectable });
+    static ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: VideoPlayerService, providedIn: 'root' });
 }
-i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "21.0.6", ngImport: i0, type: VideoPlayerService, decorators: [{
+i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.0.2", ngImport: i0, type: VideoPlayerService, decorators: [{
             type: Injectable,
             args: [{
                     providedIn: 'root',
